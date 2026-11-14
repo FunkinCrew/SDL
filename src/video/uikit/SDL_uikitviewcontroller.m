@@ -253,6 +253,12 @@ static void SDLCALL SDL_OrientationsHintChanged(void *userdata, const char *name
     }
 }
 
+- (void)setAnimationFrameRate:(float)frameRate
+{
+    animationFrameRate = frameRate;
+    [self applyFrameRate];
+}
+
 - (void)applyFrameRate
 {
     if (!displayLink) {
