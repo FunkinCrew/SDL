@@ -189,6 +189,25 @@ extern "C" {
 #define SDL_HINT_ANDROID_ALLOW_PERSISTENT_FOLDER_ACCESS "SDL_ANDROID_ALLOW_PERSISTENT_FOLDER_ACCESS"
 
 /**
+ * A variable to set the render scale for windows on Android.
+ *
+ * The render scale is the multiplier of the window's backing buffer size.
+ * This lowers the rendering resolution, which can improve
+ * performance on high-density displays at the cost of sharpness.
+ *
+ * This hint has no effect on desktop-like environments
+ * such as Samsung DeX mode and Chromebooks..
+ *
+ * The variable can be set to a floating point value ranging from 0.1 to 1.0 (e.g. "0.75"):
+ *
+ * This hint can be changed at any time, and windows are updated when it
+ * changes.
+ *
+ * \since This hint is available since SDL 3.6.0.
+ */
+#define SDL_HINT_ANDROID_RENDER_SCALE "SDL_ANDROID_RENDER_SCALE"
+
+/**
  * A variable setting the app ID string.
  *
  * This string is used by desktop compositors to identify and group windows
@@ -1371,6 +1390,26 @@ extern "C" {
  * \since This hint is available since SDL 3.2.0.
  */
 #define SDL_HINT_IOS_HIDE_HOME_INDICATOR "SDL_IOS_HIDE_HOME_INDICATOR"
+
+/**
+ * A variable to set the render pixel scale for windows on iOS.
+ *
+ * The render scale is the multiplier of the window's backing buffer size.
+ * This lowers the rendering resolution, which can improve
+ * performance on high-density displays at the cost of sharpness.
+ *
+ * This hint only affects windows created with the
+ * SDL_WINDOW_HIGH_PIXEL_DENSITY flag, and has no effect on visionOS.
+ *
+ * The variable can be set to a floating point value ranging from 0.1 to 1.0 (e.g. "0.75"):
+
+ *
+ * This hint can be changed at any time, and windows are updated when it
+ * changes.
+ *
+ * \since This hint is available since SDL 3.6.0.
+ */
+#define SDL_HINT_IOS_RENDER_SCALE "SDL_IOS_RENDER_SCALE"
 
 /**
  * A variable that lets you enable joystick (and gamecontroller) events even
